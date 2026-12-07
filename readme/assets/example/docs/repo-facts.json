@@ -1,0 +1,35 @@
+{
+  "standard": "1.0",
+  "name": "Tidepool",
+  "one_liner": "Tidepool is a command line tool that turns a folder of photos into a dated, searchable archive.",
+  "tagline": "",
+  "profile": "studio",
+  "type": "cli",
+  "locale": "en-GB",
+  "repo": "baked-labs/tidepool",
+  "status": {
+    "stage": "beta",
+    "summary": "Core commands work on Linux and macOS. Windows is untested.",
+    "verified_on": "2026-12-08"
+  },
+  "ledger": {
+    "works": [
+      "Import a folder of JPEG and PNG files",
+      "Sort files by capture date",
+      "Search by date range and filename"
+    ],
+    "not_yet": [
+      "Windows support",
+      "RAW file formats"
+    ],
+    "wont": [
+      "Upload photos to any online service"
+    ]
+  },
+  "version_source": { "file": "package.json", "key": "version" },
+  "license": { "spdx": "MIT" },
+  "contact": { "role_email": "" },
+  "ai_disclosure": "Built by one developer with AI coding agents. The rules the agents follow are in AGENTS.md.",
+  "jargon_allow": ["command line"],
+  "limits": { "lane_a": 60, "total_warn": 400, "total_error": 700 }
+}

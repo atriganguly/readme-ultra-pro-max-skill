@@ -1,0 +1,31 @@
+name: readme
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - docs/repo-facts.json
+      - scripts/readme/**
+      - '**/package.json'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generated blocks are current
+        run: python scripts/readme/readme_gen.py --check
+      - name: Lint
+        run: python scripts/readme/readme_lint.py --strict
+      # Runs only the commands you tagged `verify` in README fences.
+      # Add toolchain setup (setup-node, etc.) above this step if those commands need it.
+      - name: Run verified commands
+        run: python scripts/readme/readme_verify.py --run

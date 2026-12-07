@@ -1,0 +1,40 @@
+{
+  "standard": "1.0",
+  "name": "readme-ultra-pro-max-skill",
+  "one_liner": "A Claude skill that writes, updates and checks README.md files against one fixed standard, so every project you own reads the same way.",
+  "tagline": "",
+  "profile": "studio",
+  "type": "template",
+  "locale": "en-GB",
+  "repo": "atriganguly/readme-ultra-pro-max-skill",
+  "status": {
+    "stage": "alpha",
+    "summary": "The standard and the scripts are tested on a worked example. The skill itself has not been run end to end in Claude Code yet.",
+    "verified_on": "2026-12-08"
+  },
+  "ledger": {
+    "works": [
+      "Lint script with about 40 rules, tested on a passing example, a deliberately bad README and two real READMEs",
+      "Generator that fills the status, ledger and version blocks from a facts file, with a check mode for CI",
+      "Verify script that runs only the code blocks tagged verify",
+      "Worked example that passes with 0 errors and 0 warnings",
+      "Two voice profiles (studio and company) and 11 repository types"
+    ],
+    "not_yet": [
+      "End-to-end runs of the five modes (init, create, update, audit, migrate) on a real project",
+      "Windows testing",
+      "Comparison across Haiku, Sonnet and Opus",
+      "Voice profiles calibrated against the owner's own edits"
+    ],
+    "wont": [
+      "Judge whether a README claim is true",
+      "Run commands that are not tagged verify",
+      "Change any file other than README.md without showing a diff first"
+    ]
+  },
+  "license": { "spdx": "MIT" },
+  "contact": { "role_email": "" },
+  "ai_disclosure": "Built by one developer with Claude. The skill instructs agents to follow the same standard it defines.",
+  "jargon_allow": ["Claude Code"],
+  "limits": { "lane_a": 60, "total_warn": 400, "total_error": 700 }
+}
