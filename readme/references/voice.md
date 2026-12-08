@@ -2,7 +2,7 @@
 
 Two profiles on one standard. The structure is identical. Only the register changes.
 
-Both profiles were derived from the owner's description: an AI-native indie developer who builds passion projects and writes code for work. They are a starting point. Calibrate them with `voice-calibration.md` after the first three real READMEs.
+Both profiles were derived from the owner's description: an AI-native indie developer who builds passion projects and writes code for work. They are a starting point. Calibrate them with your own edits (see `voice-calibration.md`) after the first three real READMEs.
 
 ## Rules for both profiles
 
@@ -11,7 +11,7 @@ Both profiles were derived from the owner's description: an AI-native indie deve
 3. **Numbers need a source.** Generated, tested, or linked. Otherwise delete the number.
 4. **No em dashes.** Use a comma, colon, period or parentheses.
 5. **No emojis. No exclamation marks.**
-6. **No marketing adjectives.** The full list is in `lint-rules.md`. Examples: seamless, robust, powerful, cutting-edge, effortless, comprehensive, innovative.
+6. **No marketing adjectives.** The full list is `BANNED` in `scripts/readme_lint.py`. Examples: seamless, robust, powerful, cutting-edge, effortless, comprehensive, innovative.
 7. **No negative parallelism** ("not X, but Y", "X, not Y") as a rhetorical device. Allowed only when it states a real technical contrast, with a lint ignore.
 8. **No staccato runs.** Three or more short sentences in a row read as a slogan. Join them into one sentence with the real relationship between the parts.
 9. **No rhetorical questions, no "Whether you are...", no "Let's", no "Welcome to".**
@@ -39,7 +39,7 @@ Both profiles were derived from the owner's description: an AI-native indie deve
 
 ## Before and after
 
-These are patterns, taken from the two READMEs the standard was built from.
+These are patterns to recognise.
 
 | Before | After | Why |
 |---|---|---|

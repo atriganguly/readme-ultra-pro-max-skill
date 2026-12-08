@@ -1,14 +1,10 @@
 name: readme
 
+# Runs on every pull request: a path filter would miss the files commands and links depend on.
 on:
   pull_request:
-    paths:
-      - README.md
-      - docs/repo-facts.json
-      - scripts/readme/**
-      - '**/package.json'
   push:
-    branches: [main]
+    branches: [main, master]
 
 permissions:
   contents: read
@@ -18,13 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Generated blocks are current
-        run: python scripts/readme/readme_gen.py --check
+        run: python scripts/readme/readme_gen.py --all --check
       - name: Lint
-        run: python scripts/readme/readme_lint.py --strict
+        run: python scripts/readme/readme_lint.py --all
       # Runs only the commands you tagged `verify` in README fences.
       # Add toolchain setup (setup-node, etc.) above this step if those commands need it.
       - name: Run verified commands

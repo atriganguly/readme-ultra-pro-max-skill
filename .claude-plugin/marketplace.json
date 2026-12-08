@@ -1,0 +1,7 @@
+{
+  "name": "readme-ultra-pro-max",
+  "owner": { "name": "Atri Ganguly" },
+  "plugins": [
+    { "name": "readme", "source": "./", "description": "One README standard for every project." }
+  ]
+}

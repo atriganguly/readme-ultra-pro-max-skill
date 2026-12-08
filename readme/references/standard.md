@@ -11,7 +11,7 @@ Sections are H2 headings. Names are fixed. Order is fixed. A section that does n
 | # | H2 heading | Layer | Reader | Required for |
 |---|---|---|---|---|
 | 1 | What it is | L1 Plain | Anyone, zero tech | all |
-| 2 | Status | L1 Plain | Anyone | all except `minimal`, `docs` optional |
+| 2 | Status | L1 Plain | Anyone | all; optional for `minimal` and `docs` |
 | 3 | Position | L2 | Investors, marketing, partners | optional |
 | 4 | Cost and impact | L3 | Operators | `infra` |
 | 5 | Quick start | L3 Use | Consumers, integrators | most types |
@@ -21,11 +21,11 @@ Sections are H2 headings. Names are fixed. Order is fixed. A section that does n
 | 9 | Troubleshooting | L3 Use | Anyone stuck | optional |
 | 10 | How it works | L4 | Engineers, architects | `service`, optional elsewhere |
 | 11 | Repo map | L4 | Engineers, agents | `monorepo`, optional elsewhere |
-| 12 | For agents | L5 | AI agents | when `AGENTS.md` exists |
+| 12 | For agents | L5 | AI agents | when `AGENTS.md` exists (not `minimal`) |
 | 13 | Develop | L6 | Contributors | optional |
 | 14 | Docs | L6 | Anyone | `monorepo`, optional elsewhere |
-| 15 | Citation | L6 | Researchers | `data-ml` when published |
-| 16 | Contributing and security | L6 | Contributors, reporters | public repos |
+| 15 | Citation | L6 | Researchers | `data-ml` with a `CITATION.cff` |
+| 16 | Contributing and security | L6 | Contributors, reporters | facts `visibility: public` (not `minimal`) |
 | 17 | Licence | L6 | Everyone | all |
 
 Headings are 1 to 4 words. Anchors stay short and stable.
@@ -52,7 +52,7 @@ Two generated blocks:
 - `status`: stage, one-line summary, last verified date.
 - `ledger`: three columns, **Works today**, **Not yet**, **Will not do**. Every entry is a claim the repo can show.
 
-This is the signature of the standard. Every README has it. Nothing about project state is written anywhere else in the README.
+This is the signature of the standard. Every README has it except `minimal` and, optionally, `docs`. Each `Works today` entry names its evidence (a test, a file) in the facts. Nothing about project state is written anywhere else in the README.
 
 ## Position (L2)
 
@@ -80,7 +80,7 @@ Consumer content and maintainer content never mix. Secrets handling, signing key
 <!-- generated:ledger end -->
 ```
 
-Allowed names: `status`, `ledger`, `version` (inline). Written only by `readme_gen.py` from `docs/repo-facts.json` and the manifest. Lint skips date and version checks inside them.
+Allowed names: `status`, `ledger`, `version` (may be inline). Written only by `readme_gen.py` from `docs/repo-facts.json` and the manifest. `status` and `ledger` sit inside Status. Lint skips date and version checks inside them. A marker written inside backticks or a code block is an example and is left alone.
 
 ## One fact, one place
 
