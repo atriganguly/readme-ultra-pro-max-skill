@@ -21,10 +21,10 @@ A README is the front page of a project, and most of them slowly stop being true
 | Works today | Not yet | Will not do |
 | --- | --- | --- |
 | Fails a README with broken structure, links, commands or a leaked key | Claude running all five modes on an outside project | Judge whether a claim is true beyond checking that its evidence exists |
-| Gives wording advice that blocks only in strict mode | A confirmed run on Linux and macOS | Run commands that are not tagged verify |
-| Fills status, ledger and version blocks and keeps your line endings | A plugin install tried on a clean machine | Replace your existing files during setup without showing you first |
-| Runs the README commands you tag, in bash or PowerShell | Voice profiles calibrated against the owner's own edits |  |
-| Previews project setup and keeps your existing files | Comparison across Claude models |  |
+| Gives wording advice that blocks only in strict mode | A plugin install tried on a clean machine | Run commands that are not tagged verify |
+| Fills status, ledger and version blocks and keeps your line endings | Voice profiles calibrated against the owner's own edits | Replace your existing files during setup without showing you first |
+| Runs the README commands you tag, in bash or PowerShell | Comparison across Claude models |  |
+| Previews project setup and keeps your existing files |  |  |
 | Ships a small photo tool as a worked example |  |  |
 <!-- generated:ledger end -->
 

@@ -23,7 +23,6 @@
     ],
     "not_yet": [
       "Claude running all five modes on an outside project",
-      "A confirmed run on Linux and macOS",
       "A plugin install tried on a clean machine",
       "Voice profiles calibrated against the owner's own edits",
       "Comparison across Claude models"
