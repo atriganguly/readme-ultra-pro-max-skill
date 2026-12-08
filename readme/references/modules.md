@@ -2,7 +2,7 @@
 
 Set `type` in `docs/repo-facts.json`. The type decides which sections are required. Everything else in the spine stays optional and is included only when it applies.
 
-Base requirement for every type: `What it is`, `Licence`. `Status` is required for all types except `minimal`.
+Base requirement for every type: `What it is`, `Licence`. `Status` is required for all types except `minimal` and `docs`, where it is optional. Facts `visibility: public` adds `Contributing and security`, and an `AGENTS.md` file adds `For agents` (neither applies to `minimal`).
 
 | Type | Also required | Content rules |
 |---|---|---|
@@ -31,6 +31,8 @@ Base requirement for every type: `What it is`, `Licence`. `Status` is required f
 9. Repo is documentation or content only: `docs`.
 10. Repo exists to be copied: `template`.
 11. Repo is a single small script: `minimal`.
+
+An agent skill or plugin takes `cli`: people invoke it and it ships commands.
 
 A repo that fits two types takes the one its main reader needs first, and covers the second inside optional sections.
 

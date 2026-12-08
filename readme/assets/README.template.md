@@ -1,15 +1,17 @@
 <!-- readme-standard: 1.0 -->
-# {{name}}
+# {{fill: name}}
 
-{{one_liner}}
+{{fill: one_liner, verbatim from facts}}
 
-{{badges: up to 4, live only}}
+{{fill: up to 4 live badges, or delete this line}}
 
-Start here: [What it is](#what-it-is) for everyone, [Quick start](#quick-start) to run it, [How it works](#how-it-works) for the design, [For agents](#for-agents) for AI agents.
+Start here: [What it is](#what-it-is) for everyone, [Quick start](#quick-start) to run it, {{fill: links to the other sections you keep}}.
+
+<!-- Delete every section your type does not need. See references/modules.md. -->
 
 ## What it is
 
-{{3 to 5 plain sentences: what it does, who it is for, why it exists. No jargon.}}
+{{fill: 3 to 5 plain sentences on what it does, who it is for and why it exists}}
 
 ## Status
 
@@ -23,42 +25,60 @@ Start here: [What it is](#what-it-is) for everyone, [Quick start](#quick-start) 
 
 | Item | Detail |
 | --- | --- |
-| Problem | {{one sentence}} |
-| Audience | {{who}} |
-| Stage | {{stage, same as status}} |
-| Owner | {{company or person}} |
-| Contact | {{role-based address}} |
+| Problem | {{fill: one sentence}} |
+| Audience | {{fill: who}} |
+| Stage | {{fill: stage, same as status}} |
+| Owner | {{fill: company or person}} |
+| Contact | {{fill: role-based address}} |
 
 More: [docs/OVERVIEW.md](docs/OVERVIEW.md).
 
+## Cost and impact
+
+{{fill: what gets created or changed, what it costs to run, and how to remove it}}
+
 ## Quick start
 
-Requires {{prerequisites with versions}}.
+Requires {{fill: prerequisites with versions}}.
 
 ```bash verify
-{{commands}}
+{{fill: commands that work in a clean checkout, install step included}}
 ```
 
-{{Expected result in one sentence.}}
+{{fill: expected result in one sentence}}
 
 ## Usage
 
-{{Common tasks. One short example each.}}
+{{fill: common tasks with one short example each; for a command line tool add exit codes}}
 
 ## Configuration
 
 | Name | Purpose | Required | Default |
 | --- | --- | --- | --- |
-| {{NAME}} | {{purpose}} | {{yes or no}} | {{default}} |
+| {{fill: NAME}} | {{fill: purpose}} | {{fill: yes or no}} | {{fill: default}} |
+
+## Compatibility
+
+| Runtime | Supported range |
+| --- | --- |
+| {{fill: runtime}} | {{fill: range}} |
+
+{{fill: versioning and support policy}}
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| {{fill: what the reader sees}} | {{fill: what to do}} |
 
 ## How it works
 
-{{Components and how they connect, in a short paragraph or one diagram. Link to docs/ARCHITECTURE.md.}}
+{{fill: components and how they connect; link to docs/ARCHITECTURE.md}}
 
 ## Repo map
 
 ```text
-{{tree, one line per top-level item}}
+{{fill: tree, one line per top-level item}}
 ```
 
 ## For agents
@@ -67,22 +87,26 @@ Canonical rules are in [AGENTS.md](AGENTS.md).
 
 | Task | Command |
 | --- | --- |
-| Install | `{{command}}` |
-| Test | `{{command}}` |
-| Lint | `{{command}}` |
-| README check | `python scripts/readme/readme_lint.py --strict` |
+| Install | {{fill: command}} |
+| Test | {{fill: command}} |
+| Lint | {{fill: command}} |
+| README check | `python scripts/readme/readme_lint.py` |
 
 Update this README when documented behaviour changes.
 
 ## Develop
 
-{{Contributor setup and checks. Link to CONTRIBUTING.md. Secrets and release steps link out.}}
+{{fill: contributor setup and checks; secrets and release steps link out}}
 
 ## Docs
 
 | Doc | For |
 | --- | --- |
-| {{path}} | {{reader}} |
+| {{fill: path}} | {{fill: reader}} |
+
+## Citation
+
+{{fill: how to cite, matching CITATION.cff}}
 
 ## Contributing and security
 
@@ -90,4 +114,4 @@ Contribution rules: [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities a
 
 ## Licence
 
-{{SPDX id}}. See [LICENSE](LICENSE). {{Trademark or third-party note, if any.}}
+{{fill: SPDX id}}. See [LICENSE](LICENSE). {{fill: trademark or third-party note, or delete}}

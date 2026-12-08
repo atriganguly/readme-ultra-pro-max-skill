@@ -23,7 +23,18 @@ If no fresh reader is available, simulate it: re-read only the README, answer fr
 | AI agent | What commands do I run to build, test and lint? | What must I never change without approval? | Which docs must I update when behaviour changes? |
 | Maintainer | How do I release? | Where are secrets and keys handled? | How do I report a security issue? |
 
-Personas that do not apply to the repo type are skipped (a `minimal` repo skips Investor, Marketer and Architect).
+## Which personas apply
+
+| Repo | Personas |
+|---|---|
+| `minimal` | Consumer, Developer |
+| Any other type, always | Consumer, Developer |
+| Has a `Position` section | add Investor or partner, Marketer |
+| Has `How it works` | add Architect |
+| Has `For agents` | add AI agent |
+| Publishes releases or is public | add Maintainer |
+
+Skip a single question when the thing it asks about does not exist (no releases, no brand docs, nothing to configure), and write `not applicable` with the reason.
 
 ## Pass rule
 

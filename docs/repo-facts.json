@@ -2,39 +2,40 @@
   "standard": "1.0",
   "name": "readme-ultra-pro-max-skill",
   "one_liner": "A Claude skill that writes, updates and checks README.md files against one fixed standard, so every project you own reads the same way.",
-  "tagline": "",
   "profile": "studio",
-  "type": "template",
+  "type": "cli",
   "locale": "en-GB",
+  "visibility": "public",
   "repo": "atriganguly/readme-ultra-pro-max-skill",
   "status": {
     "stage": "alpha",
-    "summary": "The standard and the scripts are tested on a worked example. The skill itself has not been run end to end in Claude Code yet.",
+    "summary": "The scripts are covered by automated tests; Claude has not yet run every mode on an outside project.",
     "verified_on": "2026-12-08"
   },
   "ledger": {
     "works": [
-      "Lint script with about 40 rules, tested on a passing example, a deliberately bad README and two real READMEs",
-      "Generator that fills the status, ledger and version blocks from a facts file, with a check mode for CI",
-      "Verify script that runs only the code blocks tagged verify",
-      "Worked example that passes with 0 errors and 0 warnings",
-      "Two voice profiles (studio and company) and 11 repository types"
+      { "text": "Fails a README with broken structure, links, commands or a leaked key", "evidence": "tests/test_scripts.py" },
+      { "text": "Gives wording advice that blocks only in strict mode", "evidence": "tests/test_scripts.py" },
+      { "text": "Fills status, ledger and version blocks and keeps your line endings", "evidence": "tests/test_scripts.py" },
+      { "text": "Runs the README commands you tag, in bash or PowerShell", "evidence": "tests/test_scripts.py" },
+      { "text": "Previews project setup and keeps your existing files", "evidence": "tests/test_scripts.py" },
+      { "text": "Ships a small photo tool as a worked example", "evidence": "readme/assets/example/README.md" }
     ],
     "not_yet": [
-      "End-to-end runs of the five modes (init, create, update, audit, migrate) on a real project",
-      "Windows testing",
-      "Comparison across Haiku, Sonnet and Opus",
-      "Voice profiles calibrated against the owner's own edits"
+      "Claude running all five modes on an outside project",
+      "A confirmed run on Linux and macOS",
+      "A plugin install tried on a clean machine",
+      "Voice profiles calibrated against the owner's own edits",
+      "Comparison across Claude models"
     ],
     "wont": [
-      "Judge whether a README claim is true",
+      "Judge whether a claim is true beyond checking that its evidence exists",
       "Run commands that are not tagged verify",
-      "Change any file other than README.md without showing a diff first"
+      "Replace your existing files during setup without showing you first"
     ]
   },
+  "version_source": { "file": ".claude-plugin/plugin.json", "key": "version" },
   "license": { "spdx": "MIT" },
-  "contact": { "role_email": "" },
-  "ai_disclosure": "Built by one developer with Claude. The skill instructs agents to follow the same standard it defines.",
-  "jargon_allow": ["Claude Code"],
-  "limits": { "lane_a": 60, "total_warn": 400, "total_error": 700 }
+  "ai_disclosure": "Built by one developer with Claude.",
+  "jargon_allow": ["Claude"]
 }

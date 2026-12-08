@@ -1,4 +1,4 @@
-<!-- readme-system:start v1.0 -->
+<!-- readme-system:start -->
 ## README rules
 
 - `README.md` follows the readme standard v1.0. Use the `readme` skill if available. Otherwise use `scripts/readme/` and `docs/repo-facts.json`.
@@ -7,5 +7,5 @@
 - Edit generated blocks only with `python scripts/readme/readme_gen.py`.
 - Do not edit `What it is`, the status ledger or `Position` without owner approval. Propose the change instead.
 - No em dashes, emojis or marketing adjectives. Voice profile and locale are in `docs/repo-facts.json`.
-- Before finishing: `python scripts/readme/readme_gen.py --check` and `python scripts/readme/readme_lint.py --strict` must pass.
+- Before finishing: `python scripts/readme/readme_gen.py --check` and `python scripts/readme/readme_lint.py` must pass.
 <!-- readme-system:end -->

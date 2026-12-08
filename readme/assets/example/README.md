@@ -3,53 +3,64 @@
 
 Tidepool is a command line tool that turns a folder of photos into a dated, searchable archive.
 
-[![CI](https://github.com/baked-labs/tidepool/actions/workflows/ci.yml/badge.svg)](https://github.com/baked-labs/tidepool/actions/workflows/ci.yml)
-
-Start here: [What it is](#what-it-is) for everyone, [Quick start](#quick-start) to run it, [How it works](#how-it-works) for the design, [For agents](#for-agents) for AI agents.
+Start here: [What it is](#what-it-is) for everyone, [Quick start](#quick-start) to run it, [Usage](#usage) for the commands, [For agents](#for-agents) for AI agents.
 
 ## What it is
 
-Tidepool reads a folder of photos, finds the date each one was taken, and files them into a folder per day. It then lets you search the archive by date or by file name. I built it because my phone backups were a single folder of thousands of unsorted files. It runs on your own computer and makes no network requests, which a test checks. Built by one developer with AI coding agents. The rules the agents follow are in [AGENTS.md](AGENTS.md).
+Tidepool copies the photos in a folder into one folder per day. You can then search the archive by date or by file name. I built it because my phone backups were a single folder of thousands of unsorted files. It runs on your own computer, and a test checks that it loads nothing that could reach the network. Built by one developer with AI coding agents.
 
 ## Status
 
 <!-- generated:status start -->
-**Stage:** beta. Core commands work on Linux and macOS. Windows is untested. Last verified: 2026-12-08.
+**Stage:** beta. Importing and searching are covered by tests. Last verified: 2026-12-08.
 <!-- generated:status end -->
 
 <!-- generated:ledger start -->
 | Works today | Not yet | Will not do |
 | --- | --- | --- |
-| Import a folder of JPEG and PNG files | Windows support | Upload photos to any online service |
-| Sort files by capture date | RAW file formats |  |
-| Search by date range and filename |  |  |
+| Import a folder of JPEG and PNG files | Reading the capture date stored inside a photo | Upload photos to any online service |
+| File each photo under the day it was last changed | RAW file formats |  |
+| Search by date range and file name |  |  |
 <!-- generated:ledger end -->
 
 ## Quick start
 
-Requires Node 20 or newer.
+Requires Node 20 or newer. There is nothing else to install.
 
 ```bash verify
-npm run build
 npm test
+node bin/tidepool.js --help
 ```
 
-The tests pass and the `dist/` folder contains the built tool.
+The tests pass and the two commands are listed.
 
 ## Usage
 
 Import a folder, then search it.
 
 ```bash
-tidepool import ~/Pictures/backup
-tidepool find --from 2025-01-01 --to 2025-03-31
+node bin/tidepool.js import backup
+node bin/tidepool.js find --from 2025-01-01 --to 2025-03-31
 ```
 
-The first command copies each photo into a dated folder. The second prints the matching file paths.
+For a folder holding `beach.jpg` (January 2025) and `dog.png` (June 2025), the first command prints:
+
+```text
+archive/2025-01-05/beach.jpg
+archive/2025-06-09/dog.png
+```
+
+The second prints only `archive/2025-01-05/beach.jpg`. Originals stay where they are, and files already in the archive are left alone.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | At least one file was copied or found |
+| 1 | Nothing was copied or found |
+| 2 | The command was wrong or a folder could not be read |
 
 ## How it works
 
-Tidepool reads the capture date from each photo's metadata, falls back to the file's modified time, and stores an index file next to the archive. Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Tidepool takes the day from each file's last change time and copies the file into `archive/` under that day. Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## For agents
 
@@ -57,10 +68,8 @@ Canonical rules are in [AGENTS.md](AGENTS.md).
 
 | Task | Command |
 | --- | --- |
-| Build | `npm run build` |
 | Test | `npm test` |
 | Lint | `npm run lint` |
-| README check | `python scripts/readme/readme_lint.py --strict` |
 
 Update this README when documented behaviour changes.
 

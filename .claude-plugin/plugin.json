@@ -1,0 +1,9 @@
+{
+  "name": "readme",
+  "version": "0.2.0",
+  "description": "Create, update, audit and migrate READMEs to one fixed standard with generated facts and lint.",
+  "author": { "name": "Atri Ganguly" },
+  "repository": "https://github.com/atriganguly/readme-ultra-pro-max-skill",
+  "license": "MIT",
+  "skills": ["./readme"]
+}

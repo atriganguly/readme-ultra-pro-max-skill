@@ -1,9 +1,12 @@
 {
   "name": "tidepool",
   "version": "0.4.2",
+  "private": true,
+  "license": "MIT",
+  "bin": { "tidepool": "bin/tidepool.js" },
+  "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
-    "lint": "eslint .",
-    "build": "tsc -p ."
+    "lint": "node --check bin/tidepool.js && node --check src/tidepool.js"
   }
 }
